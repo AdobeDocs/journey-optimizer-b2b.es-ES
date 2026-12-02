@@ -1,6 +1,6 @@
 ---
 title: Panel de información general de participación
-description: Monitorice las métricas de participación en tiempo real de cuentas, grupos de compra y personas con gráficos interactivos y análisis de tendencias en Journey Optimizer B2B Edition.
+description: Comprenda cómo la actividad y los filtros determinan los recuentos comprometidos y no comprometidos de cuentas, grupos de compra y personas en el panel Información general de participación.
 feature: Dashboards, Engagement
 role: User
 exl-id: 46363ed8-755a-4368-b53c-0b3629b64934
@@ -30,14 +30,14 @@ topic_v2:
     internal-label: Insights
   - id: b5520579-b31f-4df7-9281-f0d9f91e2edc
     internal-label: Customer engagement
-source-git-commit: 21fbce544faf291ad01a3301a9981add95442097
+source-git-commit: 0bc88b797fe052d0e103d556c3dbacf1c651f558
 workflow-type: tm+mt
-source-wordcount: '561'
-ht-degree: 6%
+source-wordcount: '693'
+ht-degree: 5%
 ---
 # Panel de información general de participación
 
-Este panel proporciona una vista completa de la participación y muestra métricas en tiempo real de interacciones de cuenta e individuales a través de gráficos circulares de instantáneas y gráficos de líneas que revelan tendencias a lo largo del tiempo. Le ayuda a monitorizar y a diseñar estrategias para sus esfuerzos de participación de forma eficaz.
+Use el panel Información general de participación en [!DNL Adobe Journey Optimizer B2B Edition] para supervisar la participación en cuentas, grupos de compra y personas. Los gráficos de anillo resumen el estado de la participación y los gráficos de líneas muestran los cambios con el tiempo.
 
 Para acceder al _panel de participación_, seleccione el elemento **[!UICONTROL panel]** en el panel de navegación izquierdo. A continuación, seleccione la pestaña **[!UICONTROL Participación]** en la parte superior de la página.
 
@@ -45,23 +45,38 @@ Para acceder al _panel de participación_, seleccione el elemento **[!UICONTROL 
 
 ![Panel de participación](./assets/engagement-dashboard.png){width="800" zoomable="yes"}
 
-## Participación por cuentas / grupo de compra / personas
+## Reglas de población de panel {#dashboard-population}
 
-Los gráficos de círculos dividen cuentas, grupos de compra o personas en categorías comprometidas y no comprometidas. La figura central muestra el recuento total dentro de cada categoría, lo que proporciona una comprensión rápida de la participación general.
+El panel cuenta cuentas distintas, grupos de compra y personas con una actividad que coincide con el intervalo de fechas y los filtros de atributos seleccionados. Los recuentos excluyen los registros eliminados y requieren las relaciones activas relevantes.
+
+Los registros coincidentes se clasifican de la siguiente manera:
+
+* **[!UICONTROL Participado]**: Registros con al menos una actividad de participación entrante que cumpla los requisitos durante el período de informe seleccionado.
+* **[!UICONTROL No comprometido]**: Registros con actividad coincidente pero sin actividad de participación entrante correspondiente durante ese período.
+
+El recuento [!UICONTROL No comprometido] no incluye todos los registros inactivos de la base de datos. Un registro debe tener una actividad que coincida con el intervalo de fechas seleccionado y filtros para aparecer en cualquiera de las categorías.
+
+Estas clasificaciones son independientes de [puntuaciones de participación](../buying-groups/engagement-scores.md), que utilizan actividades y funciones ponderadas para calcular puntuaciones numéricas. El tablero utiliza una actividad correspondiente durante el periodo del informe, no un umbral de puntuación numérica.
+
+A diferencia del [panel de participación web](./web-engagement-dashboard.md), que cuenta las vistas de página, este panel cuenta registros distintos con actividad coincidente. Los dos paneles miden diferentes aspectos de la participación, por lo que sus totales no son directamente comparables.
+
+## Participación por cuentas / grupo de compra / personas {#engagement-accounts-buying-groups-people}
+
+Los gráficos de círculos dividen las cuentas coincidentes, los grupos compradores o las personas en las categorías [!UICONTROL Participado] y [!UICONTROL No comprometido]. La figura central muestra el recuento total de registros coincidentes para ese gráfico.
 
 ![Participación de cuentas y personas](assets/engagement-accounts.png){width="500"}
 
-## Cuentas / comprar grupos / personas comprometidas a lo largo del tiempo
+## Cuentas / comprar grupos / personas comprometidas a lo largo del tiempo {#engagement-over-time}
 
-Estos gráficos de líneas muestran los niveles de participación de cuentas o personas a lo largo del tiempo. Con líneas distintas para &quot;Participado&quot; y &quot;No implicado&quot;, visualizadas junto a un eje horizontal con marca de tiempo, puede localizar tendencias y patrones. Puede situarse sobre una línea para mostrar métricas precisas para cualquier fecha determinada.
+Estos gráficos de líneas muestran recuentos de cuentas, grupos de compra o personas coincidentes a lo largo del tiempo. Las líneas separadas muestran los registros [!UICONTROL Participado] y [!UICONTROL No comprometido]. Pase el ratón sobre una línea para ver el recuento de una fecha determinada.
 
 ![Participación por cuentas y por personas a lo largo del tiempo](assets/engagement-accounts-over-time.png){width="500"}
 
-## Filtrado de datos
+## Filtrado de datos {#filter-data}
 
 Puede filtrar los datos mostrados por intervalo de fechas y atributos.
 
-### Filtro de intervalo de fechas
+### Filtro de intervalo de fechas {#date-range-filter}
 
 Use el _[!UICONTROL filtro de intervalo de fechas]_ en la parte superior derecha para filtrar los datos según el intervalo de fechas.
 
@@ -71,7 +86,7 @@ Para el intervalo **[!UICONTROL Custom]**, haga clic en el icono _Calendario_ ( 
 
 ![Filtrar los datos mostrados por atributos](./assets/engagement-date-filter-custom.png){width="380"}
 
-### Filtro de atributos
+### Filtro de atributos {#attribute-filter}
 
 Haga clic en el icono _Filtro_ ( ![Icono de filtro](../assets/do-not-localize/icon-filter.svg) ) en la parte superior izquierda para filtrar los datos mostrados mediante cualquiera de estos atributos:
 
@@ -83,19 +98,19 @@ Haga clic en el icono _Filtro_ ( ![Icono de filtro](../assets/do-not-localize/ic
 
 ![Filtrar los datos mostrados por atributos](./assets/engagement-dashboard-filters.png){width="500"}
 
-Seleccione tantos valores para cada atributo que desee usar para filtrar los datos y haga clic en **[!UICONTROL Aplicar]**.
+Select tantos valores para cada atributo como desee usar para filtrar los datos y haga clic en **[!UICONTROL Aplicar]**.
 
-## Interactúe con los datos
+## Interactúe con los datos {#engage-with-data}
 
-Para interactuar con los datos, utilice el menú **...** en la parte superior derecha de cada gráfico.
+Para interactuar con los datos, usa el menú _Más_ ( **...** ) en la parte superior derecha de cada gráfico.
 
 ![Datos del panel de participación - menú de acción](assets/engagement-action-menu.png){width="300"}
 
-### Explorar en profundidad
+### Explorar en profundidad {#drill-through}
 
 Para un gráfico circular, elige **[!UICONTROL Obtener detalles]** para obtener un análisis detallado de los datos de participación de cada grupo.
 
-Los filtros globales (rango de datos y atributos) aplicados al panel se transfieren. Haga clic en el icono _Filtro_ ( ![Icono de filtro](../assets/do-not-localize/icon-filter.svg) ) en la parte superior izquierda para [cambiar los filtros de atributo](#filter-the-data) para la vista de obtención de detalles. Use el selector de intervalo de fechas en la parte superior derecha para [cambiar el intervalo de fechas](#date-range-filter) para la vista de obtención de detalles.
+Los filtros globales (intervalo de fechas y atributos) aplicados al panel se transfieren. Haga clic en el icono _Filtro_ ( ![Icono de filtro](../assets/do-not-localize/icon-filter.svg) ) en la parte superior izquierda para [cambiar los filtros de atributo](#filter-data) para la vista de obtención de detalles. Use el selector de intervalo de fechas en la parte superior derecha para [cambiar el intervalo de fechas](#date-range-filter) para la vista de obtención de detalles.
 
 ![Obtener detalles para acceder a los datos del gráfico](./assets/engagement-buying-groups-drill-through.png){width="700" zoomable="yes"}
 
@@ -103,9 +118,9 @@ Los filtros globales (rango de datos y atributos) aplicados al panel se transfie
 | ---------------------- | --------------------------- | -------------------- |
 | <li>Nombre de cuenta <li>Estado <li>Personas comprometidas (número)<li>Actividades de participación (número) <li>Último compromiso (fecha) | <li>Grupo de compras <li>Cuenta <li>Interés de la solución <li>Estado <li>Actividades de participación (número) | <li>Nombre <li>Estado <li>Correo electrónico (dirección) <li>Actividades de participación (número) <li>Último compromiso (fecha) |
 
-Puede hacer clic en el icono de menú **...** en la parte superior derecha y elegir **[!UICONTROL Ver más]** para [ver datos y perspectivas ampliados](#view-more).
+Puede hacer clic en el icono de menú _Más_ ( **...** ) en la parte superior derecha y elegir **[!UICONTROL Ver más]** para [ver datos y perspectivas ampliados](#view-more).
 
-### Ver más
+### Ver más {#view-more}
 
 Elija **[!UICONTROL Ver más]** para obtener datos y perspectivas ampliados.
 
