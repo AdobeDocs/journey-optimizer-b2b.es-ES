@@ -31,20 +31,28 @@ topic_v2:
     internal-label: Insights
   - id: aa2f3246-cb95-4b30-8899-fdf7d73550cc
     internal-label: Reporting
-source-git-commit: 21fbce544faf291ad01a3301a9981add95442097
+source-git-commit: 33d5362f38ad8230c124c787ec99f70ce63447c4
 workflow-type: tm+mt
-source-wordcount: '526'
-ht-degree: 15%
+source-wordcount: '605'
+ht-degree: 9%
 ---
 # Panel de participación web
 
-El panel de participación web proporciona visibilidad sobre cómo los visitantes web interactúan con el contenido clave. Segmenta los datos en los sectores y regiones de las cuentas para ayudarle a comprender las tendencias de participación. Utilice este tablero para apoyar la toma de decisiones estratégicas mediante la aparición de patrones de comportamiento web que informan la estrategia de contenido y la segmentación de cuentas.
+Utilice el panel de participación web de [!DNL Adobe Journey Optimizer B2B Edition] para comprender cómo los visitantes interactúan con las páginas web. Revise las vistas de página, la cuota de vistas de visitantes conocidos y desconocidos, y la actividad por región de cuenta e industria.
 
 Para acceder al _panel de participación en la web_, seleccione el elemento **[!UICONTROL panel]** en el panel de navegación izquierdo. A continuación, seleccione la pestaña **[!UICONTROL Participación web]** en la parte superior de la página.
 
 ![Panel de participación web](./assets/web-engagement-dashboard.png){width="700" zoomable="yes"}
 
-## Filtrado de datos
+## Población de panel {#dashboard-population}
+
+El tablero cuenta las vistas de página, incluidas las vistas repetidas por el mismo visitante. Los totales de vistas de página son recuentos de actividad, no de visitantes únicos. Los porcentajes de visitantes conocidos y desconocidos representan la cuota de cada grupo en las vistas de página.
+
+Los gráficos de región de cuenta y sector requieren una asociación de cuenta activa. Es posible que no incluyan todas las vistas que se muestran en [Vistas de página principales](#top-page-views).
+
+A diferencia del [tablero Información general de participación](./engagement-dashboard.md), que cuenta cuentas distintas, grupos compradores y personas con actividad coincidente, este tablero mide el volumen de actividad web. Los dos paneles miden diferentes aspectos de la participación, por lo que sus totales no son directamente comparables.
+
+## Filtrado de datos {#filter-data}
 
 Haga clic en el icono _Filtro_ ( ![Icono de filtro](../assets/do-not-localize/icon-filter.svg) ) en la parte superior izquierda para filtrar los datos mostrados mediante cualquiera de los atributos siguientes:
 
@@ -54,7 +62,7 @@ Haga clic en el icono _Filtro_ ( ![Icono de filtro](../assets/do-not-localize/ic
 
 ![Filtrar los datos mostrados por atributos](./assets/web-engagement-dashboard-filters-dialog.png){width="500"}
 
-Seleccione tantos valores para cada atributo que desee usar para filtrar los datos y haga clic en **[!UICONTROL Aplicar]**.
+Select tantos valores para cada atributo como desee usar para filtrar los datos y haga clic en **[!UICONTROL Aplicar]**.
 
 ## [!UICONTROL Vistas de la página principal] {#top-page-views}
 
@@ -63,12 +71,12 @@ Seleccione tantos valores para cada atributo que desee usar para filtrar los dat
 >title="Vistas de la página principal"
 >abstract="Las páginas vistas con más frecuencia en su sitio web, esto le ayuda a identificar qué contenido genera la mayor cantidad de tráfico."
 
-Esta tabla muestra las 10 páginas web más visitadas, lo que le ayuda a identificar qué contenido resuena más con los visitantes. Los datos incluyen:
+Esta tabla muestra las 10 páginas web más visitadas, lo que le ayuda a identificar qué contenido es el más popular entre los visitantes. Los datos incluyen:
 
 | Columna | Descripción |
 | ------ | ----------- |
 | Nombre de la página | Nombre o título de la página web. |
-| Vistas totales | Número total de veces que se vio la página. |
+| Vistas totales | Número total de veces que se vio la página, incluidas las vistas repetidas del mismo visitante. |
 | Visitantes conocidos (%) | El porcentaje de vistas de página que se atribuyen a visitantes conocidos (identificados). |
 | Visitantes desconocidos (%) | El porcentaje de vistas de página atribuido a visitantes desconocidos (anónimos). |
 
@@ -79,9 +87,9 @@ Esta tabla muestra las 10 páginas web más visitadas, lo que le ayuda a identif
 >[!CONTEXTUALHELP]
 >id="ajo-b2b_web_engagement_page_views_by_region"
 >title="Vistas de página por región de cuenta"
->abstract="Distribución de visitantes web segmentada por la región geográfica de las cuentas asociadas."
+>abstract="Recuentos de vistas de página por región geográfica de cuentas asociadas activamente."
 
-Esta visualización muestra los recuentos de visitantes segmentados por la región de la cuenta. Muestra cómo el tráfico web varía según la región geográfica, lo que permite adaptar el contenido y las campañas a la audiencia regional. Pase el ratón sobre una barra del gráfico para ver los detalles, incluidos los siguientes:
+Esta visualización muestra los recuentos de vistas de página por región de cuenta para las vistas con una asociación de cuenta activa. Utilícela para comparar la actividad web entre regiones. Pase el ratón sobre una barra del gráfico para ver los siguientes detalles:
 
 * Nombre de la región de cuenta
 * Recuento de vistas de página
@@ -93,16 +101,16 @@ Esta visualización muestra los recuentos de visitantes segmentados por la regi�
 >[!CONTEXTUALHELP]
 >id="ajo-b2b_web_engagement_page_views_by_industry"
 >title="Vistas de página por sector de la cuenta"
->abstract="Distribución de visitantes web segmentada por la clasificación sectorial de las cuentas asociadas."
+>abstract="Recuentos de vistas de página según la clasificación del sector de cuentas asociadas activamente."
 
-Esta visualización muestra los recuentos de visitantes segmentados por el sector de las cuentas. Utilice este gráfico para comprender cómo varía el tráfico web entre las distintas industrias, lo que le permite desarrollar estrategias de contenido específicas del sector. Pase el ratón sobre una barra del gráfico para ver los detalles, incluidos los siguientes:
+Esta visualización muestra los recuentos de vistas de página por sector de cuenta para las vistas con una asociación de cuenta activa. Utilícelo para comparar la actividad web entre industrias. Pase el ratón sobre una barra del gráfico para ver los siguientes detalles:
 
 * Nombre del sector de la cuenta
 * Recuento de vistas de página
 
 ![Vistas de página por sector de la cuenta](./assets/web-engagement-dashboard-page-views-by-account-industry.png){width="500" zoomable="yes"}
 
-## Interactúe con los datos
+## Interactúe con los datos {#engage-with-data}
 
 Para interactuar con los datos, use _Más_ (**...**) en la parte superior derecha de cada gráfico y elija **[!UICONTROL Ver más]** para ver datos y perspectivas ampliados.
 
