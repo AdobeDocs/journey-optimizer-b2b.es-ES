@@ -35,16 +35,23 @@ level_v2:
 topic_v2:
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
-source-git-commit: 21fbce544faf291ad01a3301a9981add95442097
+source-git-commit: d6d06ea60fad744b200e8c6ab19c16efe8a23d24
 workflow-type: tm+mt
-source-wordcount: '415'
-ht-degree: 1%
+source-wordcount: '429'
+ht-degree: 0%
 ---
 # Consentimiento de mensajería de canal
 
 Adobe Journey Optimizer B2B Edition lee las preferencias de consentimiento por persona almacenadas en perfiles XDM de Adobe Experience Platform y las aplica en el momento de la entrega de los mensajes, como parte de los [controles de gobernanza](../admin/governance.md) de la aplicación. Las personas que optaron por no participar en un canal quedan excluidas de la entrega antes de que se envíe el contenido desde el canal o el proveedor de mensajería descendente.
 
 Las secciones siguientes describen cómo Journey Optimizer B2B Edition evalúa el consentimiento en el momento de enviar el mensaje para cada canal admitido.
+
+>[!NOTE]
+>
+>Actualmente, Journey Optimizer B2B Edition no admite las siguientes funciones relacionadas con el consentimiento:
+>
+>* Políticas de consentimiento de AEP
+>* Atributos preferidos de marketing (`consents.marketing.preferred`)
 
 ## Correo electrónico {#email}
 
@@ -58,6 +65,7 @@ Considere lo siguiente para el consentimiento por correo electrónico:
 
 * Las personas que se hayan excluido globalmente del correo electrónico pueden recibir correos electrónicos marcados como operativos.
 * No se admiten las preferencias de nivel de suscripción.
+* Si también usa una instancia de producción de Marketo Engage, consulte [Alinear las exclusiones de correo electrónico con Marketo Engage](./opt-out-alignment.md).
 
 Para revisar la actividad de cancelación de suscripción del correo electrónico enviado, consulte el [informe de rendimiento del correo electrónico](../dashboards/email-performance-dashboard.md).
 
@@ -92,10 +100,3 @@ Consideremos lo siguiente para el consentimiento de WhatsApp:
 * Si el valor de atributo global de WhatsApp (`consents.marketing.whatsApp.val`) está presente, se utiliza para la evaluación del consentimiento.
 * Si el valor de atributo global no está presente pero hay una entrada específica del remitente, la entrada específica del remitente se utiliza para evaluar el consentimiento.
 * Si no hay ningún valor presente para ninguno de los atributos, la persona se trata como excluida.
-
-## No compatible {#not-supported}
-
-Actualmente, Journey Optimizer B2B Edition no admite las siguientes funciones relacionadas con el consentimiento:
-
-* Políticas de consentimiento de AEP
-* Atributos preferidos de marketing (`consents.marketing.preferred`)
