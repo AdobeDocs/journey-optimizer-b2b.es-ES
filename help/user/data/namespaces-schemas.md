@@ -69,7 +69,7 @@ Con una consola de desarrollador de Experience Platform y [!DNL Postman] configu
 | `META_SCOPE` | Con respecto a [!DNL Journey Optimizer B2B] y [!DNL Marketo Engage], este valor es fijo y siempre se establece en: `ent_dataservices_sdk`. | `ent_dataservices_sdk` |
 | `CONTAINER_ID` | El contenedor `global` contiene todas las clases, los grupos de campos de esquema, los tipos de datos y los esquemas proporcionados por los socios estándar de Adobe y Experience Platform. Con respecto a [!DNL Marketo], este valor es fijo y siempre se establece en `global`. | `global` |
 | `TECHNICAL_ACCOUNT_ID` | Credencial utilizada para integrarse en Adobe I/O. | `D42AEVJZTTJC6LZADUBVPA15@techacct.adobe.com` |
-| `IMS` | El sistema de Identity Management (IMS) proporciona el marco para la autenticación en los servicios de Adobe. Con respecto a [!DNL Journey Optimizer B2B] y [!DNL Marketo Engage], este valor es fijo y siempre se establece en: `ims-na1.adobelogin.com`. | `ims-na1.adobelogin.com` |
+| `IMS` | El sistema de administración de identidades (IMS) proporciona el marco para la autenticación en los servicios de Adobe. Con respecto a [!DNL Journey Optimizer B2B] y [!DNL Marketo Engage], este valor es fijo y siempre se establece en: `ims-na1.adobelogin.com`. | `ims-na1.adobelogin.com` |
 | `IMS_ORG` | Una entidad corporativa que puede poseer o licenciar productos y servicios y permitir el acceso a sus miembros. | `ABCEH0D9KX6A7WA7ATQE0TE@adobeOrg` |
 | `SANDBOX_NAME` | Nombre de la partición de zona protegida virtual que está utilizando. | `prod` |
 | `TENANT_ID` | ID que se utiliza para garantizar que los recursos que crea tengan un espacio de nombres correcto y estén contenidos en su organización. | `b2bcdpproductiontest` |
@@ -79,7 +79,7 @@ Con una consola de desarrollador de Experience Platform y [!DNL Postman] configu
 
 ### Ejecutar los scripts
 
-Una vez que los valores de entorno estén establecidos, utilice la interfaz [!DNL Postman] para ejecutar el script para crear los espacios de nombres y esquemas. Seleccione la carpeta raíz de la utilidad autogenerador y, a continuación, seleccione **[!DNL Run]** en el encabezado superior.
+Una vez que los valores de entorno estén establecidos, utilice la interfaz [!DNL Postman] para ejecutar el script para crear los espacios de nombres y esquemas. Select usa la carpeta raíz de la utilidad autogenerador y, a continuación, selecciona **[!DNL Run]** en el encabezado superior.
 
 ![Carpeta raíz del generador de espacios de nombres y esquemas en la interfaz de usuario de Postman](./assets/namespaces-schemas-postman-root-folder.png){width="500" zoomable="yes"}
 
