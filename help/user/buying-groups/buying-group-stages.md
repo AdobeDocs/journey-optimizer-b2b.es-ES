@@ -26,7 +26,7 @@ level_v2:
 topic_v2:
   - id: d9b663ab-b785-4c49-8fc3-d3dda520c908
     internal-label: Automated decisioning
-source-git-commit: 21fbce544faf291ad01a3301a9981add95442097
+source-git-commit: 77228c1dddcf4a22335b3c5725e996e40c61a9cd
 workflow-type: tm+mt
 source-wordcount: '2326'
 ht-degree: 2%
@@ -113,7 +113,7 @@ Las reglas de transición determinan cómo un grupo comprador puede pasar de una
 
    A medida que establece las opciones, hay algunas protecciones y mensajes integrados que le ayudan a evitar cometer errores lógicos en el flujo. Puede hacer clic en _[!UICONTROL Cancelar]_ para cerrar el cuadro de diálogo y volver a la página de fichas _[!UICONTROL Fases]_ sin ningún cambio.
 
-1. En la sección _[!UICONTROL Seleccionar etapa]_, designe las etapas de inicio y finalización para el flujo:
+1. En la sección _[!UICONTROL Select stage]_, designe las etapas de inicio y finalización para el flujo:
 
    * **[!UICONTROL Fase de punto de entrada]** (obligatorio): designa una o más fases de entrada para la oportunidad de grupo de compra.
 
@@ -232,7 +232,7 @@ Cuando el modelo de fases de compra esté en estado _Activo_ (publicado), agrég
 
 Para cada interés de solución existente donde desee asociar el modelo de fases de grupo de compra, abra los detalles del interés de solución y añada el modelo. También puede agregar el modelo a las propiedades cuando [cree un interés de solución](./solution-interests.md#create-a-solution-interest).
 
-1. Seleccione la ficha _[!UICONTROL Interés de la solución]_.
+1. Select usa la ficha _[!UICONTROL Interés de la solución]_.
 
 1. Utilice uno de los siguientes métodos para abrir las propiedades de la solución que desee editar:
 
@@ -241,9 +241,9 @@ Para cada interés de solución existente donde desee asociar el modelo de fases
 
    ![Menú más de interés para la solución](assets/solution-interests-more-menu.png){width="500" zoomable="no"}
 
-1. Seleccione el **[!UICONTROL modelo de fase de grupo de compra]** para usar la progresión de fase de grupo de compra (opcional).
+1. Select cambió el **[!UICONTROL modelo de fase de grupo de compra]** para usar la progresión de fase de grupo de compra (opcional).
 
-   ![Seleccione el modelo de fases de grupos de compras para el interés de la solución](assets/solution-interest-edit-buying-group-stages-model.png){width="700" zoomable="yes"}
+   ![Select usa el modelo de fases de grupos de compras para el interés de la solución](assets/solution-interest-edit-buying-group-stages-model.png){width="700" zoomable="yes"}
 
 1. Si es necesario, cambia la configuración **[!UICONTROL Actualizar grupos de compras existentes]**.
 
@@ -345,7 +345,7 @@ Con un [nodo de acción de cuenta](../journeys/action-nodes.md#add-an-account-ba
 
    * Para **[!UICONTROL Acción en las cuentas]**, selecciona **[!UICONTROL Actualizar fase de grupo de compra]**.
 
-   * Para **[!UICONTROL Seleccionar interés de solución]**, seleccione uno que esté asociado con el modelo de fases de grupo de compra.
+   * Para **[!UICONTROL interés en la solución Select]**, seleccione uno que esté asociado con el modelo de fases de grupo de compra.
 
    * Para **[!UICONTROL Nueva etapa]**, seleccione la etapa para realizar la transición de la cuenta.
 
@@ -367,7 +367,7 @@ Utilice la ocurrencia de un cambio de fase de grupo de compra para mover la cuen
 
 1. En las propiedades del nodo de la derecha, elija **[!UICONTROL Cuentas]** para el tipo de evento.
 
-1. Para el evento **[!UICONTROL Seleccionar cuentas]**, elige **[!UICONTROL Cambiar en la fase de grupo de compra]**.
+1. Para **[!UICONTROL evento de cuentas de Select]**, elige **[!UICONTROL Cambiar en la fase de grupos de compras]**.
 
 1. Haga clic en **[!UICONTROL Editar evento]** y defina los detalles del evento.
 
@@ -387,4 +387,4 @@ Utilice la ocurrencia de un cambio de fase de grupo de compra para mover la cuen
 
 ## Vídeo resumen
 
->[!VIDEO](https://video.tv.adobe.com/v/3448697/?captions=spa&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3509253/?learn=on)
