@@ -1673,7 +1673,7 @@ El siguiente ejemplo permite calcular la suma total de los precios de los produc
 
 >[!AVAILABILITY]
 >
->Esta capacidad está en disponibilidad limitada. Póngase en contacto con su representante de Adobe para obtener acceso.
+>Esta funcionalidad tiene disponibilidad limitada. Póngase en contacto con su representante de Adobe para obtener acceso.
 
 Use `executionMetadata` para capturar y almacenar pares de clave-valor personalizados de forma dinámica en el contexto de ejecución de mensajes.
 
@@ -1695,7 +1695,7 @@ En esta sintaxis, `key` hace referencia al nombre de los metadatos y `value` son
 
 **Funcionamiento**
 
-Seleccione cualquier elemento del contenido del canal dentro de una campaña o un recorrido y, con el editor de personalización, agregue el asistente de `executionMetadata` a este elemento.
+Select cualquier elemento del contenido del canal dentro de una campaña o un recorrido y, con el editor de personalización, agregue el ayudante `executionMetadata` a este elemento.
 
 >[!NOTE]
 >
