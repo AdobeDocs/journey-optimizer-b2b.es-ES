@@ -30,13 +30,11 @@ topic_v2:
     internal-label: Administration
 autotag-review: 2026-03-27T22:30:01.860Z
 TQID: https://experienceleague.adobe.com/csxH8-xWFB4SJT7s5Omra8tNnz4VsiJuNr3Ujzt-YC4
-source-git-commit: d7237ad4dfb17b8177315d942bb273422153ce23
+source-git-commit: d2a9548d3dd6c9b5e7b372399585d9586afe2091
 workflow-type: tm+mt
-source-wordcount: 1140
-ht-degree: 70%
-
+source-wordcount: '1327'
+ht-degree: 61%
 ---
-
 # Administración de campos XDM
 
 Los campos XDM (Experience Data Model) son elementos de esquema que proporcionan datos a la aplicación [!DNL Journey Optimizer B2B Edition]. Utilice campos XDM como filtros y restricciones en nodos de recorrido, grupos de compra y para funciones de contenido, como personalización de correo electrónico y contenido condicional.
@@ -57,6 +55,25 @@ Los administradores que comprenden XDM y colaboran con los ingenieros de datos o
 
    * Use la ficha **[!UICONTROL Eventos]** para [seleccionar eventos de experiencia de AEP específicos y sus campos asociados](./configure-aep-events.md) para usarlos en los nodos de eventos de recorrido.
 
+## Tipos de campo y límites admitidos {#field-types-limits}
+
+[!DNL Journey Optimizer B2B Edition] asigna cada campo XDM que seleccione a un tipo de campo compatible. El tipo de destino puede tener un límite más estricto que el esquema XDM. Por ejemplo, un campo de cadena XDM no tiene un límite de longitud predeterminado, pero [!DNL Journey Optimizer B2B Edition] limita los valores de cadena a 255 o 2000 caracteres.
+
+En la tabla siguiente se enumeran los tipos XDM admitidos y los límites aplicables a sus valores:
+
+| Tipo de XDM | Tipo de Journey Optimizer B2B Edition | Límite |
+| --- | --- | --- |
+| Cadena | Cadena | 255 caracteres para [campos XDM predeterminados](./field-mapping.md). 2000 caracteres para otros campos administrados. |
+| Número (doble) | Flotante | Los valores decimales se pueden redondear. |
+| Entero, largo, corto, byte | Entero | De -2.147.483.648 a 2.147.483.647 |
+| Booleano | Booleano | `true` o `false` |
+| Fecha | Fecha | De 1000 a 9999 |
+| Fecha/Hora | Fecha/Hora | De 1000 a 9999 |
+
+No se admiten los tipos de objeto, asignación y matriz. Los campos de enumeración utilizan el límite de su tipo subyacente. Por ejemplo, un campo de enumeración de cadena utiliza el límite de cadena.
+
+Para los atributos de cadena personalizados de persona, se recortan los valores superiores a 2000 caracteres. La sincronización de cuenta y oportunidad rechaza los valores por encima del límite con el error 610.
+
 ## Selecciones de campos
 
 >[!IMPORTANT]
@@ -65,6 +82,7 @@ Los administradores que comprenden XDM y colaboran con los ingenieros de datos o
 
 Utilice la siguiente guía para realizar selecciones de campo:
 
+* Solo campos de Select con [tipos de campo admitidos](#field-types-limits), y asegúrese de que sus valores se mantengan dentro de los límites de cada tipo.
 * Solo puede agregar campos nuevos después de utilizar un esquema en un recorrido.
 * Eliminar, cambiar el nombre o los tipos de campo pueden causar problemas de funcionalidad de recorrido. Tenga cuidado al manipular esquemas.
 * No cambie el nombre ni elimine esquemas, ni modifique claves en esquemas relacionales.
@@ -101,7 +119,7 @@ Para seleccionar campos del esquema de unión, haga clic en el nombre de clase p
 
 Al elegir **[!UICONTROL Campos administrados]**, el cuadro de diálogo _Seleccionar campos_ enumera todos los campos configurables.
 
-1. Seleccione hasta 100 campos para cada esquema XDM.
+1. Select hasta 100 campos para cada esquema XDM.
 
    Utilice el campo _[!UICONTROL Buscar]_ para filtrar la lista mostrada por nombre. Use el control deslizante **[!UICONTROL Mostrar solo los campos seleccionados]** para revisar las selecciones actuales.
 
@@ -113,7 +131,7 @@ Al elegir **[!UICONTROL Campos administrados]**, el cuadro de diálogo _Seleccio
 
 Para elegir qué campos se modifican mediante las acciones de recorrido **[!UICONTROL Actualizar perfil de cuenta]** o **[!UICONTROL Actualizar perfil de persona]**, establezca los campos actualizables.
 
-Antes de configurar campos actualizables, deben residir en un conjunto de datos personalizado. Para ver un tutorial del flujo de trabajo del conjunto de datos personalizado, consulte [Crear conjuntos de datos e ingerir datos](https://experienceleague.adobe.com/es/docs/journey-optimizer-learn/tutorials/data-management/create-datasets-and-ingest-data#){target="_blank"}, y use la opción **[!UICONTROL Crear conjunto de datos a partir del esquema]**. Este conjunto de datos se utiliza para aislar campos actualizables. Todos los campos actualizables deben estar en este conjunto de datos.
+Antes de configurar campos actualizables, deben residir en un conjunto de datos personalizado. Para ver un tutorial del flujo de trabajo del conjunto de datos personalizado, consulte [Crear conjuntos de datos e ingerir datos](https://experienceleague.adobe.com/en/docs/journey-optimizer-learn/tutorials/data-management/create-datasets-and-ingest-data#){target="_blank"}, y use la opción **[!UICONTROL Crear conjunto de datos a partir del esquema]**. Este conjunto de datos se utiliza para aislar campos actualizables. Todos los campos actualizables deben estar en este conjunto de datos.
 
 >[!IMPORTANT]
 >
@@ -134,7 +152,7 @@ Cree un conjunto de datos para Perfil individual y otro para Cuenta empresarial.
 
 ### Esquemas relacionales
 
-Los esquemas relacionales permiten crear clases de datos personalizadas. Con acceso a varios conjuntos de datos, puede crear clases adaptadas específicamente a sus necesidades de datos. Use [esquemas relacionales](https://experienceleague.adobe.com/es/docs/experience-platform/xdm/schema/relational#) para entidades comerciales, como compras, licencias y registros de eventos, en las decisiones de recorrido y la personalización del correo electrónico. Puede seleccionar hasta 20 esquemas y hasta 50 campos por esquema.
+Los esquemas relacionales permiten crear clases de datos personalizadas. Con acceso a varios conjuntos de datos, puede crear clases adaptadas específicamente a sus necesidades de datos. Use [esquemas relacionales](https://experienceleague.adobe.com/en/docs/experience-platform/xdm/schema/relational#) para entidades comerciales, como compras, licencias y registros de eventos, en las decisiones de recorrido y la personalización del correo electrónico. Puede seleccionar hasta 20 esquemas y hasta 50 campos por esquema.
 
 Existen varias funciones que admiten el uso de los campos y esquemas relacionales configurados:
 
