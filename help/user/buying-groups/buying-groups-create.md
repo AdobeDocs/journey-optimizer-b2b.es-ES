@@ -1,6 +1,6 @@
 ---
 title: Crear grupos de compra
-description: Cree grupos de compra automatizada seleccionando intereses de solución y audiencias de cuenta para los recorridos de cuenta objetivo en Journey Optimizer B2B edition.
+description: Cree grupos de compra automatizada seleccionando intereses de la solución y audiencias de cuenta para los recorridos de cuenta objetivo en Journey Optimizer B2B Edition.
 feature: Buying Groups
 role: User
 exl-id: 60d0a5f3-cd12-4c36-bdc4-c37c4913ac0a
@@ -20,13 +20,11 @@ level_v2:
     internal-label: Beginner
 autotag-review: 2026-03-30T21:45:20.382Z
 TQID: https://experienceleague.adobe.com/qHzxSCz9m5JzAbc6g0v2y5m4nXs7O2-TALzA-PjA3GE
-source-git-commit: 9baf03a1ddc1733385b0398ffadde8f548c431cc
+source-git-commit: 77228c1dddcf4a22335b3c5725e996e40c61a9cd
 workflow-type: tm+mt
-source-wordcount: 281
+source-wordcount: '281'
 ht-degree: 4%
-
 ---
-
 # Creación de los grupos de compra
 
 Una vez creado el grupo de compra, estará disponible para su uso en un recorrido de cuentas a través de [interés de solución](./solution-interests.md).
@@ -47,9 +45,9 @@ La primera página proporciona instrucciones sobre los requisitos previos/compon
 
 ## Componentes
 
-1. Seleccione cada componente que desee utilizar:
+1. Select cada componente que desee utilizar:
 
-   * **[!UICONTROL Interés en la solución]**: seleccione el interés en la solución de la lista.
+   * **[!UICONTROL Interés en la solución]**: Select elimina el interés en la solución de la lista.
 
    * **[!UICONTROL Audiencia de cuenta]** - Haga clic en # y seleccione una audiencia de cuenta de la lista.
 
@@ -81,4 +79,4 @@ Remove a member of the buying group.
 
 ## Vídeo práctico
 
->[!VIDEO](https://video.tv.adobe.com/v/3451764/?captions=spa&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3509254/?learn=on)
