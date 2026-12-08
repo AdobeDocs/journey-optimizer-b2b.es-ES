@@ -22,16 +22,14 @@ topic_v2:
     internal-label: Data management
 autotag-review: 2026-03-27T22:51:15.469Z
 TQID: https://experienceleague.adobe.com/7GJOfL-V3OmCfzdgBIMFSxxLgwpw2Yuk0iBbmModKqQ
-source-git-commit: 9baf03a1ddc1733385b0398ffadde8f548c431cc
+source-git-commit: 1d739148fbf05e510451628fe49892c016211d1b
 workflow-type: tm+mt
-source-wordcount: 1221
-ht-degree: 100%
-
+source-wordcount: '1242'
+ht-degree: 98%
 ---
-
 # Campos XDM predeterminados
 
-Los datos de audiencia de cuenta se almacenan como atributos en las clases Cuenta empresarial de XDM y Persona empresarial de XDM. Los datos se sincronizan periódicamente entre Adobe Experience Platform y Journey Optimizer B2B edition. En las secciones siguientes se enumeran los conjuntos predeterminados de atributos.
+Los datos de audiencia de cuenta se almacenan como atributos en las clases Cuenta empresarial de XDM y Persona empresarial de XDM. Los datos se sincronizan periódicamente entre Adobe Experience Platform y Journey Optimizer B2B edition. En las secciones siguientes se enumeran los conjuntos predeterminados de atributos. Para los tipos de datos y los límites de valores que se aplican a estos y otros campos administrados, consulte [Tipos de campos compatibles y límites](./xdm-field-management.md#field-types-limits).
 
 >[!TIP]
 >
