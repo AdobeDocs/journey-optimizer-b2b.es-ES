@@ -34,7 +34,7 @@ topic_v2:
 source-git-commit: 33d5362f38ad8230c124c787ec99f70ce63447c4
 workflow-type: tm+mt
 source-wordcount: '605'
-ht-degree: 9%
+ht-degree: 13%
 ---
 # Panel de participación web
 
@@ -87,7 +87,7 @@ Esta tabla muestra las 10 páginas web más visitadas, lo que le ayuda a identif
 >[!CONTEXTUALHELP]
 >id="ajo-b2b_web_engagement_page_views_by_region"
 >title="Vistas de página por región de cuenta"
->abstract="Recuentos de vistas de página por región geográfica de cuentas asociadas activamente."
+>abstract="Recuentos de vistas de página por la región geográfica de las cuentas asociadas activamente."
 
 Esta visualización muestra los recuentos de vistas de página por región de cuenta para las vistas con una asociación de cuenta activa. Utilícela para comparar la actividad web entre regiones. Pase el ratón sobre una barra del gráfico para ver los siguientes detalles:
 
@@ -101,7 +101,7 @@ Esta visualización muestra los recuentos de vistas de página por región de cu
 >[!CONTEXTUALHELP]
 >id="ajo-b2b_web_engagement_page_views_by_industry"
 >title="Vistas de página por sector de la cuenta"
->abstract="Recuentos de vistas de página según la clasificación del sector de cuentas asociadas activamente."
+>abstract="Recuentos de vistas de página por la clasificación del sector de las cuentas asociadas activamente."
 
 Esta visualización muestra los recuentos de vistas de página por sector de cuenta para las vistas con una asociación de cuenta activa. Utilícelo para comparar la actividad web entre industrias. Pase el ratón sobre una barra del gráfico para ver los siguientes detalles:
 
