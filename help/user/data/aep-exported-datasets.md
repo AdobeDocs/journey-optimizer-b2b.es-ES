@@ -23,9 +23,9 @@ topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
 autotag-review: '2026-09-29T00:00:00.000Z'
-source-git-commit: ddeb4c1a777efa3449470a32784065a14eb6e7d1
+source-git-commit: 714fcbbd652b0f17461b0575f6683eb75bd91d59
 workflow-type: tm+mt
-source-wordcount: '4862'
+source-wordcount: '4889'
 ht-degree: 7%
 ---
 
@@ -38,6 +38,8 @@ Utilice esta guía para comprender qué contiene cada conjunto de datos, qué si
 **`AJOB2B-<datasetVersion>-<entity>`**
 
 Aquí, `<entity>` describe la información, como `person`, `account_relational` o `person_event`. `<datasetVersion>` identifica la versión de las definiciones de campo del conjunto de datos. Los encabezados de sección muestran los nombres documentados; es posible que el entorno [!DNL Experience Platform] también contenga versiones anteriores.
+
+Para analizar la pertenencia a recorridos, los pasos de recorrido registrados, las escalas de tiempo de actividad, los detalles de la cuenta y la compra de grupos con estos conjuntos de datos, vea los ejemplos de [!DNL Query Service] en [Consultas de conjuntos de datos](./aep-query-examples.md).
 
 Para el espacio de nombres y la configuración de esquema que admite estas exportaciones, vea [Esquemas y áreas de nombres B2B](./namespaces-schemas.md).
 
@@ -70,7 +72,7 @@ Una audiencia es un grupo de personas que cumplen los criterios seleccionados. L
 | Personas y sus preferencias de correo electrónico | `person` |
 | Detalles de la cuenta y datos de contacto de la persona | `account_relational`, `person_relational` |
 | Qué personas están asociadas a una cuenta | `account_member`, `account_person` |
-| Cambios de estado, miembros y grupos compradores | `buying_group`, `buying_group_member`, `buying_group_event` |
+| Compra de grupos, sus miembros y cambios de estado y fase | `buying_group`, `buying_group_member`, `buying_group_event` |
 | Recorridos de cuenta y cuentas participantes | `account_journey`, `account_journey_member`, `account_event` |
 | Recorridos de personas y personas participantes | `person_journey`, `person_journey_member` |
 | Pasos dentro de un recorrido | `account_journey_node`, `person_journey_node`, `journey_node` |
@@ -99,9 +101,9 @@ Cada registro describe a una persona, sus identificadores y sus preferencias de 
 | `personKey.sourceKey` |  | Identificador completo de la persona utilizado para hacer coincidir registros relacionados. |
 | `identityMap` |  | Otros identificadores que ayudan a [!DNL Experience Platform] a reconocer a la misma persona en los datos conectados. |
 | `consents.marketing.email.val` |  | Preferencia de marketing por correo electrónico: `n` indica una exclusión; `y` indica que no se ha registrado ninguna exclusión en este campo. Este campo por sí solo no establece permisos para enviar correos electrónicos de marketing. |
-| `consents.marketing.email.time` |  | Fecha y hora en que se actualizó la preferencia de correo electrónico por última vez. |
+| `consents.marketing.email.time` |  | Tiempo de actualización del registro de persona utilizado para la preferencia de correo electrónico exportada. Esto no es necesariamente cuando la preferencia del correo electrónico en sí ha cambiado. |
 | `consents.marketing.email.reason` |  | Razón de la exclusión, cuando se proporciona (solo se establece al cancelar la suscripción). |
-| `isDeleted` |  | Si este registro de persona está marcado como eliminado. |
+| `isDeleted` |  | Si el registro de persona está marcado como eliminado. Este marcador no es una solicitud para eliminar un(a) [!DNL Real-Time Customer Profile]. |
 
 >[!NOTE]
 >
@@ -125,7 +127,7 @@ Cada registro vincula una cuenta a una persona. Utilice este conjunto de datos p
 
 ## `AJOB2B-1_5_4-buying_group`
 
-Cada registro describe un grupo de compra asociado a una cuenta, incluido su nombre, estado, interés de la solución y puntuaciones de participación e integridad. La fase de grupo de compra no está rellenada actualmente.
+Cada registro describe un grupo de compra asociado a una cuenta, incluido su nombre, estado, fase actual, interés de la solución y puntuaciones de participación e integridad.
 
 **Formato:** Formato de registro relacionado
 
@@ -138,13 +140,9 @@ Cada registro describe un grupo de compra asociado a una cuenta, incluido su nom
 | `accountID` | Coincide con `AJOB2B-1_5_4-account_relational` (`_id`) | Identificador de cuenta relacionado. |
 | `solutionInterest` |  | Etiqueta de interés de solución. |
 | `buyingGroupStatus` |  | Estado. |
-| `buyingGroupStage` |  | Nombre de la fase del grupo de compra. |
+| `buyingGroupStage` |  | Nombre de la etapa actual, cuando hay disponibles una versión de etapa y una versión de etapa aprobada. |
 | `isDeleted` |  | Indica si este registro está marcado como eliminado. |
 | `lastUpdatedDate` |  | Hora de la última modificación. |
-
->[!NOTE]
->
->**Nota de disponibilidad:** `buyingGroupStage` está actualmente en blanco. No lo utilice para filtrar o agrupar grupos de compra por fase.
 
 ## `AJOB2B-1_5_4-buying_group_member`
 
@@ -273,7 +271,7 @@ Cada registro captura un evento de recorrido de cuenta: una cuenta que se agrega
 
 `eventType` proporciona información sobre lo que ha sucedido. En las tablas siguientes se describen los campos de cada tipo de actividad.
 
-`lastUpdatedDate` no se ha completado para estos eventos. Use `timestamp` para la fecha de la actividad.
+`timestamp` es la fecha de la actividad. `lastUpdatedDate` es la última actualización de datos del registro.
 
 ### Cuenta agregada a un recorrido (`account.addAccountToJourney`)
 
@@ -286,7 +284,7 @@ Cada registro captura un evento de recorrido de cuenta: una cuenta que se agrega
 | `journeyID` | Coincide con `AJOB2B-1_5_4-account_journey` (`_id`) | Identificador de recorrido. |
 | `journeyNodeID` | Coincide con `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identificador del nodo de recorrido. |
 | `buyingGroupID` | Coincide con `AJOB2B-1_5_4-buying_group` (`_id`) | Identificador del grupo de compra, cuando el recorrido añadido es un grupo de compra atribuido. |
-| `lastUpdatedDate` |  | Registrar tiempo de actualización. Actualmente en blanco; utilice la marca de tiempo para la fecha de la actividad. |
+| `lastUpdatedDate` |  | Última actualización de datos para el registro. |
 
 ### Cuenta eliminada de un recorrido (`account.removeAccountFromJourney`)
 
@@ -299,7 +297,7 @@ Cada registro captura un evento de recorrido de cuenta: una cuenta que se agrega
 | `journeyID` | Coincide con `AJOB2B-1_5_4-account_journey` (`_id`) | Identificador de recorrido. |
 | `journeyNodeID` | Coincide con `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identificador del nodo de recorrido. |
 | `buyingGroupID` | Coincide con `AJOB2B-1_5_4-buying_group` (`_id`) | Identificador del grupo de compra, cuando la eliminación de recorridos está atribuida a un grupo de compra. |
-| `lastUpdatedDate` |  | Registrar tiempo de actualización. Actualmente en blanco; utilice la marca de tiempo para la fecha de la actividad. |
+| `lastUpdatedDate` |  | Última actualización de datos para el registro. |
 
 ### La cuenta se movió entre los pasos del recorrido (`account.changeAccountJourneyNode`)
 
@@ -311,15 +309,17 @@ Cada registro captura un evento de recorrido de cuenta: una cuenta que se agrega
 | `accountID` | Coincide con `AJOB2B-1_5_4-account_relational` (`_id`) | Identificador de cuenta. |
 | `journeyID` | Coincide con `AJOB2B-1_5_4-account_journey` (`_id`) | Identificador de recorrido. |
 | `journeyNodeID` | Coincide con `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identificador del nodo de recorrido. |
-| `previousJourneyNodeID` | Hace referencia a `AJOB2B-1_5_4-account_journey_node` (`_id`); los valores pueden no coincidir | Identificador del paso de recorrido anterior. Es posible que este valor no coincida con el registro de paso correspondiente; no confíe solo en él para conectar registros. |
+| `previousJourneyNodeID` | Coincide con `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identificador del paso de recorrido anterior cuando la cuenta se movía entre pasos. |
 | `buyingGroupID` | Coincide con `AJOB2B-1_5_4-buying_group` (`_id`) | Identificador del grupo de compra, cuando el cambio de nodo se atribuye al grupo de compra. |
-| `lastUpdatedDate` |  | Registrar tiempo de actualización. Actualmente en blanco; utilice la marca de tiempo para la fecha de la actividad. |
+| `lastUpdatedDate` |  | Última actualización de datos para el registro. |
 
 ## `AJOB2B-1_5_4-buying_group_event`
 
-Cada registro registra un cambio en el estado de un grupo comprador, incluido el nuevo estado y cuándo ha cambiado. El campo de nueva etapa no está rellenado actualmente.
+Cada registro registra un cambio en el estado o la fase de un grupo comprador, incluido el nuevo valor y cuándo ha cambiado.
 
 **Formato:** Formato de registro relacionado
+
+`eventType` identifica el tipo de cambio. Use `newStatus` para informar sobre cambios de estado y `newStage` para informar sobre cambios de etapa. En las tablas siguientes se describen los campos de cada tipo de cambio.
 
 ### Se cambió el estado del grupo de compra (`buyingGroup.changeStatus`)
 
@@ -330,12 +330,18 @@ Cada registro registra un cambio en el estado de un grupo comprador, incluido el
 | `timestamp` |  | Cuando se produjo la actividad. |
 | `buyingGroupID` | Coincide con `AJOB2B-1_5_4-buying_group` (`_id`) | Identificador del grupo de compra. |
 | `newStatus` |  | Nuevo valor de estado. |
-| `newStage` |  | Nueva fase de compra-grupo. Actualmente en blanco. |
 | `lastUpdatedDate` |  | Registrar tiempo de actualización. |
 
->[!NOTE]
->
->**Nota de disponibilidad:** use `newStatus` para informar de los cambios de estado. No use `newStage` para informar de cambios de etapa, ya que actualmente está en blanco.
+### Se cambió la fase del grupo de compra (`buyingGroup.changeStage`)
+
+| Nombre del campo | Relación | Lo que te dice |
+|------------|-------------|-------------|
+| `_id` | Identificación de registro | Identificador de actividad. |
+| `eventType` |  | `buyingGroup.changeStage`. |
+| `timestamp` |  | Cuando se produjo la actividad. |
+| `buyingGroupID` | Coincide con `AJOB2B-1_5_4-buying_group` (`_id`) | Identificador del grupo de compra. |
+| `newStage` |  | Se ha registrado un nuevo nombre de etapa cuando se produjo el cambio. |
+| `lastUpdatedDate` |  | Registrar tiempo de actualización. |
 
 ## `AJOB2B-1_5-person_event`
 
